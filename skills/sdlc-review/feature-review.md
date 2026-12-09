@@ -8,6 +8,11 @@ The main reviewer is the `review` agent in `sdlc/agents.yml` (default Grok), and
 
 Prepare one shared brief: feature objective, acceptance criteria, recorded base and feature commits, complete diff, relevant full-file context, owned files or flows, and claims made in the task, issue, or pull request that need independent verification. The main reviewer covers, in one report, correctness and regressions, error handling and test coverage, performance (N+1, unbounded reads, pagination, indexes, repeated I/O, cleanup; require evidence for performance claims), security (`security-checklist.md`; tenant scoping, secret/cookie/token/PII exposure, least-privilege AWS; AWS writes in automated flows are a policy violation), and duplication and project patterns (reuse from `codemap.md`, conflicting conventions, and the structural anti-patterns in [anti-patterns.md](anti-patterns.md), cited by `AP-XXX`). When relevant, also check reliability, data and compatibility, observability, and integrations and cost.
 
+Two more lenses are always covered in the same report:
+
+- **Repository rules.** The repository's own rule files (for example `testing.md`, `documentation.md`, `CLAUDE.md`, `.claude/rules/`, `specs/standards/`): tests, docs, changelog, and conventions the repo enforces. Quote the rule.
+- **Rollout, operations, and dev tooling.** The design's "Rollout and failures" section against the diff: config and deploy order, config caches and TTL, behavior when a config value is missing, impact on the local dev setup and e2e fixtures, and every reader of a changed value. Also audit the whole path: each point where a decision is resolved again, both sides of every flag, and library defaults that can hide a missing value.
+
 If the change has a user-visible UI, also dispatch the `review_ui_ux` agent (default Codex; see [review-ui-ux.md](review-ui-ux.md)). That lens may share a CLI with the implementer: it still runs in a fresh read-only session with no implementer context.
 
 Reviewers may read surrounding code only to understand direct interactions, confirm a regression caused by the feature, or identify code it should reuse. Do not report unrelated pre-existing problems.
@@ -34,6 +39,7 @@ After approved corrections, do not repeat a full review. Give the reviewers the 
 1. Classify each prior finding as **Fixed**, **Partially addressed**, **Accepted as-is** (with the user's recorded decision), or **Superseded**.
 2. Report a new finding only when the correction diff introduced it and it is P0/P1, or it directly breaks an approved correction. Record lower-severity observations as notes, not new findings.
 3. Rerun only the affected review areas and the required checks.
+4. **Same pattern elsewhere.** For each finding that the correction fixes, search the rest of the pull request diff, not only the correction diff, for the same pattern, and report any other occurrence ("found one, look for more").
 
 This keeps each correction cycle bounded to verifying what changed.
 

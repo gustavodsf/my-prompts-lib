@@ -132,6 +132,12 @@ try {
       if ($r2.ExitCode -eq 0) { $fingerprint = $r.Stdout + $r2.Stdout }
     }
   }
+  # A new local approval must start the next run even when GitHub did not change.
+  $approvalsFile = Join-Path $conf['state'] 'approvals.md'
+  if ($null -ne $fingerprint -and (Test-Path -LiteralPath $approvalsFile -PathType Leaf) -and
+      -not ((Get-Item -LiteralPath $approvalsFile -Force).Attributes -band [System.IO.FileAttributes]::ReparsePoint)) {
+    $fingerprint += 'approvals ' + (Get-FileHash -LiteralPath $approvalsFile -Algorithm SHA256).Hash + "`n"
+  }
   $fingerprintFile = Join-Path $conf['state'] "$lane-fingerprint"
   if ($null -ne $fingerprint -and -not (Test-Path -LiteralPath (Join-Path $conf['state'] "$lane-busy")) -and
       (Test-Path -LiteralPath $fingerprintFile -PathType Leaf) -and ([System.IO.File]::ReadAllText($fingerprintFile) -eq $fingerprint)) {

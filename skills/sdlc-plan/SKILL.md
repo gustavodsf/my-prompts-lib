@@ -25,9 +25,15 @@ Resolve the task from the argument or the branch name (`PROJ-1234-...` → `PROJ
 
 ## Design contents
 
-A `Type: bug | feature` header from `sdlc-intake`, then exactly five sections: problem and acceptance criteria; solution options and trade-offs (at least two options, the choice and why); flow with **one** Mermaid diagram; files and tasks; out of scope. A bug keeps it short: reproduction as the current behavior, one regression AC, the fix option, no diagram unless the path is unclear. Every file and symbol named must exist in `project-doc/_project/codemap.md` (grep it) or be marked `(new)`. Cite business rules by id (`R-03`), do not restate them.
+A `Type: bug | feature` header from `sdlc-intake`, then exactly seven sections: problem and acceptance criteria; solution options and trade-offs (at least two options, the choice and why); flow with **one** Mermaid diagram; files and tasks; out of scope; size and delivery; rollout and failures. A bug keeps it short: reproduction as the current behavior, one regression AC, the fix option, no diagram unless the path is unclear. Every file and symbol named must exist in `project-doc/_project/codemap.md` (grep it) or be marked `(new)`. Cite business rules by id (`R-03`), do not restate them.
 
 Every acceptance criterion `AC-n` names its acceptance test (file and test name) and a concrete how-to-verify (command, page, or file plus expected result). Those tests are written after implementation, not as a Task 0 red step; the design is not ready if any AC lacks a named test or a how-to-verify. Name the agents for each phase from [../../sdlc/agents.yml](../../sdlc/agents.yml).
+
+**Business decisions first.** List every open business decision in section 1 with who decides it. A decision still open when the design is presented for approval goes to out of scope, explicitly, and is not implemented. Each decision made late in review becomes another review round. With a short deadline, cut scope; never skip or trim the tests, and never merge everything into one PR.
+
+**Size.** Estimate the changed production and test lines in section 6. Above ~300 production or ~350 test lines, propose a stack of small PRs before implementation starts and wait for the owner to approve the split.
+
+**Rollout and failures.** Every design, bug or feature, fills section 7: config and deploy order; config caches and their TTL; what happens if each config value is missing; impact on the local dev setup and e2e fixtures; a grep of every reader of each changed value.
 
 Choose evidence that matches the changed surface: HTTP client evidence for APIs and visible front-end evidence for UI/E2E. AWS follows the [safety rules](../../sdlc/SDLC.md#safety-rules).
 

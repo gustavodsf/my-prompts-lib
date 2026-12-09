@@ -16,6 +16,7 @@ Rules: R-xx, R-yy (from `_project/business-rules.md`)
 
 Each AC gets an acceptance test written after the production change, against its "verify" line; done = all AC tests pass. "Verify" is how someone with only the repo checks the AC: a command to run, a page and what it should show, or a file that should contain something, plus the expected result.
 - Edge cases:
+- Open business decisions: <decision> → owner: <who decides> | unresolved → out of scope (section 5)
 
 ## 2. Solution options and trade-offs
 
@@ -45,7 +46,20 @@ Evidence: API → curl/client with synthetic data; UI → visible flow, screensh
 
 ## 5. Out of scope
 
--
+- <item, including every unresolved business decision, listed explicitly>
+
+## 6. Size and delivery
+
+- Estimated changed lines: production ~<n>, tests ~<n>. Above ~300 production or ~350 test lines → propose a stack of small PRs (each independently reviewable and mergeable, in merge order) before implementation; record the approved split here.
+- PRs: 1. <slice> → 2. <slice>
+
+## 7. Rollout and failures
+
+- Config and deploy order: <what must exist before the code runs; what can be deployed first>
+- Caches: <config caches and their TTL; when a changed value takes effect> (e.g. a parameter store cached for 30 minutes)
+- Missing config: <for each new or changed config value: what happens if it is absent, and whether the failure is visible>
+- Dev setup and e2e fixtures: <impact on the local dev setup command, seed data and e2e fixtures>
+- Readers of each changed value: <grep result: every reader of the value, config key or flag>
 
 ## Promote at the end (fill before closing)
 
