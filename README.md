@@ -82,7 +82,7 @@ On macOS or Linux, `--track` can also schedule two autonomous lanes that run Cla
 ```
 
 - **issue lane** (every 15 minutes): takes one open issue written by the owner and advances it one stage per run. It posts the plan from `sdlc-plan` (dispatched to Codex) and waits for an `aprovado` comment, implements with Codex (tests written after the change against each AC's how-to-verify) and posts progress, reviews with `sdlc-review` (Grok; plus Codex UI/UX lenses when the change has a UI) and waits for `aprovado: 1, 3` / `all` / `none`, applies the selected fixes, runs `sdlc-qa` via Codex, publishes sanitized `sdlc-evidence` with screenshots on the orphan `qa-evidence` branch, and opens the pull request with `sdlc-pr`. Merging stays with you.
-- **ci lane** (7 minutes later): handles owner comments on open pull requests through `sdlc-pr` feedback, dispatches Codex as the fixer for broken pull request pipelines, reviews those fixes with Grok, and diagnoses failed release or deploy runs with a fix pull request or an issue. It never triggers releases or deploys.
+- **ci lane** (7 minutes later): handles owner comments on open pull requests of personal repositories (the owner's own account or a personal-project organization) through `sdlc-pr` feedback. Comments by anyone else, and every pull request comment in a company or client repository (owned by a third party), are only recorded in `state/pr-comment-notifications.md` and at the end of `logs/ci.log` to notify the owner, without replying, reacting or changing code. It also dispatches Codex as the fixer for broken pull request pipelines, reviews those fixes with Grok, and diagnoses failed release or deploy runs with a fix pull request or an issue. It never triggers releases or deploys.
 
 Options:
 
