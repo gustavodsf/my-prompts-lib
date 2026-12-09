@@ -14,6 +14,8 @@ Run as the `qa` agent from [../../sdlc/agents.yml](../../sdlc/agents.yml) when d
 
 Derive QA cases from the acceptance criteria in the approved `design.md`. Use synthetic data and state which environment is used.
 
+**Dev before the PR.** When a dev environment exists, run the change there before the pull request is opened, not during its review, and include the cases from the design's "Rollout and failures" section (missing config, cached config, required values from external systems). Record the result in `evidence.md`; if dev was not reachable, record that limitation. Deploying to dev follows the owner's approval rules.
+
 ## Validation surface
 
 - **API:** run `curl` or an equivalent HTTP client in a user-visible terminal. Record request intent, status, sanitized response, and relevant authorization or tenant cases.

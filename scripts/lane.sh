@@ -139,6 +139,10 @@ github_fingerprint() {
       && "$conf_gh_bin" run list -R "$conf_repo" --limit 20 \
         --json databaseId,status,conclusion --jq '.[] | "\(.databaseId) \(.status) \(.conclusion)"'
   fi
+  # A new local approval must start the next run even when GitHub did not change.
+  if [[ -f "$conf_state/approvals.md" && ! -L "$conf_state/approvals.md" ]]; then
+    printf 'approvals %s\n' "$(cksum < "$conf_state/approvals.md")"
+  fi
 }
 
 run_claude() {
